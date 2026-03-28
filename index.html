@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giuseppe Parini — Illuminismo e Poesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f3;
+    --ink: #1a1612;
+    --muted: #6b6257;
+    --accent: #b85c2a;
+    --accent-light: #e8c4a8;
+    --gold: #c9943a;
+    --gold-light: #f5e8c8;
+    --surface: #ffffff;
+    --border: #e0d8cc;
+    --nav-bg: #1a1612;
+    --nav-text: #faf8f3;
+    --key-bg: #fdf6ed;
+    --key-border: #c9943a;
+    --radius: 10px;
+    --shadow: 0 2px 16px rgba(26,22,18,0.09);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--nav-bg);
+    color: var(--nav-text);
+    padding: 28px 40px 22px;
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    border-bottom: 3px solid var(--gold);
+  }
+  .header-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.1;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--accent-light);
+  }
+  .header-meta {
+    margin-left: auto;
+    text-align: right;
+    font-size: 12px;
+    color: #a09080;
+    white-space: nowrap;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    background: var(--nav-bg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 0 24px 0;
+    border-bottom: 1px solid #2e2820;
+  }
+  nav button {
+    background: none;
+    border: none;
+    color: #a09080;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: color .2s, border-bottom .2s;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  nav button:hover { color: #e8ddd0; }
+  nav button.active {
+    color: var(--gold);
+    border-bottom: 3px solid var(--gold);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .section { display: none; animation: fadeIn .35s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-sub::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PROSE ── */
+  .prose p { margin-bottom: 18px; color: #2e2820; }
+  .prose p:last-child { margin-bottom: 0; }
+  .prose strong { color: var(--accent); font-weight: 600; }
+
+  /* ── KEY BOX ── */
+  .key-box {
+    background: var(--key-bg);
+    border-left: 4px solid var(--key-border);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+  .key-box-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .key-box ul {
+    list-style: none;
+    padding: 0;
+  }
+  .key-box ul li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    font-size: 14.5px;
+    color: #3a2e20;
+  }
+  .key-box ul li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 9px;
+    top: 7px;
+  }
+
+  /* ── TIMELINE ── */
+  .timeline { margin: 28px 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 0 20px;
+    margin-bottom: 16px;
+    align-items: start;
+  }
+  .tl-year {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    text-align: right;
+    padding-top: 1px;
+  }
+  .tl-text {
+    font-size: 14.5px;
+    color: #3a2e20;
+    border-left: 2px solid var(--border);
+    padding-left: 18px;
+    padding-bottom: 14px;
+    position: relative;
+  }
+  .tl-text::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    position: absolute;
+    left: -5px; top: 6px;
+  }
+
+  /* ── CARD GRID ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+  .card-icon { display: none; }
+  .card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  .card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* ── SUBTAB NAV ── */
+  .subtabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+  .subtab-btn {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 7px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .subtab-btn:hover { border-color: var(--gold); color: var(--ink); }
+  .subtab-btn.active {
+    background: var(--nav-bg);
+    border-color: var(--nav-bg);
+    color: var(--gold);
+  }
+  .subtab-content { display: none; }
+  .subtab-content.active { display: block; animation: fadeIn .3s ease; }
+
+  /* ── QUOTE ── */
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--accent);
+    border-left: 3px solid var(--accent-light);
+    padding: 12px 22px;
+    margin: 22px 0;
+    line-height: 1.6;
+  }
+  blockquote cite {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-style: normal;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    letter-spacing: .05em;
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+  }
+
+  /* ── PARTI DEL GIORNO ── */
+  .parti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 20px 0;
+  }
+  .parte-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .parte-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .parte-card p { font-size: 13.5px; color: var(--muted); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 32px 0;
+  }
+
+  /* ── QUIZ ── */
+  .quiz-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+  }
+  .quiz-progress-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .quiz-score-live {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .progress-bar-wrap {
+    background: var(--border);
+    border-radius: 4px;
+    height: 5px;
+    margin-bottom: 28px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+    transition: width .4s ease;
+  }
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .question-num {
+    font-size: 11px;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .question-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.45;
+    margin-bottom: 22px;
+  }
+  .options-list { display: flex; flex-direction: column; gap: 10px; }
+  .option-btn {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 13px 18px;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14.5px;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .option-btn .opt-letter {
+    width: 26px; height: 26px;
+    border-radius: 50%;
+    background: var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700;
+    flex-shrink: 0;
+    transition: background .2s;
+    color: var(--muted);
+  }
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: var(--gold-light);
+  }
+  .option-btn:hover:not(:disabled) .opt-letter { background: var(--gold); color: #fff; }
+  .option-btn.selected { border-color: var(--ink); background: #f0ece4; }
+  .option-btn.selected .opt-letter { background: var(--ink); color: #fff; }
+  .option-btn.correct { border-color: #2d7a4f; background: #edf7f2; }
+  .option-btn.correct .opt-letter { background: #2d7a4f; color: #fff; }
+  .option-btn.wrong { border-color: #c0392b; background: #fdf0ee; }
+  .option-btn.wrong .opt-letter { background: #c0392b; color: #fff; }
+  .option-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 14px;
+    display: none;
+    line-height: 1.6;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: #edf7f2; color: #1d5c38; border: 1px solid #a8d8bc; }
+  .feedback-box.wrong { background: #fdf0ee; color: #922b21; border: 1px solid #f5b7b1; }
+
+  .quiz-nav {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .q-btn {
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all .2s;
+  }
+  .q-btn-primary {
+    background: var(--nav-bg);
+    color: var(--gold);
+  }
+  .q-btn-primary:hover { background: #2e2820; }
+  .q-btn-secondary {
+    background: var(--surface);
+    color: var(--ink);
+    border: 1.5px solid var(--border);
+  }
+  .q-btn-secondary:hover { border-color: var(--ink); }
+  .q-btn-accent {
+    background: var(--gold-light);
+    color: var(--accent);
+    border: 1.5px solid var(--accent-light);
+  }
+  .q-btn-accent:hover { background: var(--accent-light); }
+  .q-btn:disabled { opacity: .45; cursor: default; }
+
+  /* QUIZ RESULT */
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .result-big {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .result-msg {
+    font-size: 1.15rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+  .result-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .result-stars { font-size: 2rem; margin-bottom: 20px; letter-spacing: 4px; }
+  .q-btn-restart {
+    background: var(--nav-bg);
+    color: var(--gold);
+    padding: 13px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @media (max-width: 600px) {
+    header { flex-wrap: wrap; padding: 20px; }
+    .header-meta { margin-left: 0; text-align: left; }
+    nav { padding: 0 12px; }
+    nav button { padding: 10px 12px; font-size: 12px; }
+    main { padding: 24px 16px 60px; }
+    .question-card { padding: 20px; }
+    .result-big { font-size: 3.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-eyebrow">Letteratura italiana · IV Liceo Linguistico</div>
+    <h1>Giuseppe Parini<br><em>Illuminismo e Poesia</em></h1>
+  </div>
+  <div class="header-meta">
+    Illuminismo · XVIII sec.<br>
+    Milano, 1729 – 1799
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="showSection('vita')">Vita</button>
+  <button onclick="showSection('illuministi')">Parini e gli Illuministi</button>
+  <button onclick="showSection('odi')">Le Odi</button>
+  <button onclick="showSection('giorno')">Il Giorno</button>
+  <button onclick="showSection('utile')">L'Utile e il Bello</button>
+  <button onclick="showSection('quiz')">📝 Quiz</button>
+</nav>
+
+<main>
+
+<!-- ═══════════════════════════════════ VITA ══════════════════════════════════ -->
+<div class="section active" id="vita">
+  <div class="section-sub">Sezione 1</div>
+  <h2 class="section-title">La Vita di Giuseppe Parini</h2>
+
+  <div class="prose">
+    <p>Giuseppe Parini nasce il <strong>23 maggio 1729</strong> a Bosisio, un piccolo borgo della Brianza lombarda, da una famiglia di modeste condizioni. Grazie a una zia benestante senza eredi, può trasferirsi a Milano per ricevere un'istruzione letteraria. Studia prima dai Barnabiti, poi all'<strong>Accademia dei Trasformati</strong>, dove si forma una cultura umanistica e classicista.</p>
+    <p>Nel <strong>1754</strong> si fa ordinare sacerdote, non per vocazione religiosa profonda, ma per ragioni economiche: il sacerdozio gli garantisce una rendita. Per anni lavora come precettore presso la nobile famiglia <strong>Serbelloni</strong>, esperienza che gli permette di osservare da vicino i vizi e le futilità dell'aristocrazia milanese, materia viva che alimenterà la sua opera principale, <em>Il Giorno</em>.</p>
+    <p>Parini è una figura di intellettuale impegnato: collabora con il «<strong>Caffè</strong>», la rivista dei fratelli Verri, e conosce i maggiori illuministi lombardi. Nel <strong>1769</strong> ottiene la cattedra di Belle Lettere alle Scuole Palatine di Milano e in seguito all'Accademia di Brera, dove insegna fino agli ultimi anni della vita.</p>
+    <p>Durante il <strong>Triennio Giacobino</strong> (1796–1799), dopo l'arrivo di Napoleone in Italia, Parini accetta incarichi nel governo provvisorio della Repubblica Cisalpina, pur mantenendo un atteggiamento critico verso gli eccessi rivoluzionari. Muore il <strong>15 agosto 1799</strong>, lasciando <em>Il Giorno</em> incompiuto.</p>
+  </div>
+
+  <div class="key-box">
+    <div class="key-box-title">⊛ Concetti chiave — Vita</div>
+    <ul>
+      <li>Origini umili in Brianza → ascesa culturale a Milano</li>
+      <li>Ordinazione sacerdotale (1754) per necessità economica</li>
+      <li>Precettore dei Serbelloni: osservazione diretta dell'aristocrazia</li>
+      <li>Collaboratore del «Caffè» e degli illuministi lombardi</li>
+      <li>Professore alle Scuole Palatine e all'Accademia di Brera</li>
+      <li>Partecipazione moderata al governo giacobino (1796–99)</li>
+      <li>Morte a Milano il 15 agosto 1799</li>
+    </ul>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-year">1729</div><div class="tl-text">Nascita a Bosisio (Brianza)</div></div>
+    <div class="tl-item"><div class="tl-year">1739</div><div class="tl-text">Si trasferisce a Milano grazie alla zia; studia dai Barnabiti</div></div>
+    <div class="tl-item"><div class="tl-year">1753</div><div class="tl-text">Entra nell'Accademia dei Trasformati</div></div>
+    <div class="tl-item"><div class="tl-year">1754</div><div class="tl-text">Ordinazione sacerdotale</div></div>
+    <div class="tl-item"><div class="tl-year">1759</div><div class="tl-text">Inizia a lavorare come precettore dei Serbelloni</div></div>
+    <div class="tl-item"><div class="tl-year">1763</div><div class="tl-text">Pubblica il <em>Mattino</em>, prima parte del <em>Giorno</em></div></div>
+    <div class="tl-item"><div class="tl-year">1765</div><div class="tl-text">Pubblica il <em>Mezzogiorno</em></div></div>
+    <div class="tl-item"><div class="tl-year">1769</div><div class="tl-text">Cattedra di Belle Lettere alle Scuole Palatine</div></div>
+    <div class="tl-item"><div class="tl-year">1796</div><div class="tl-text">Ingresso di Napoleone in Italia; Parini collabora col governo provvisorio</div></div>
+    <div class="tl-item"><div class="tl-year">1799</div><div class="tl-text">Morte a Milano. <em>Il Giorno</em> resta incompiuto</div></div>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Formazione</h4>
+      <p>Classicista e umanista, studia i Latini e i grandi poeti italiani. Admira Orazio e Virgilio, modelli stilistici del <em>Giorno</em>.</p>
+    </div>
+    <div class="card">
+      <h4>Impegno civile</h4>
+      <p>Intellettuale engagé: usa la penna come strumento di critica sociale e morale, convinto che la letteratura debba avere una funzione educativa.</p>
+    </div>
+    <div class="card">
+      <h4>Professore</h4>
+      <p>Insegna per decenni a Milano, contribuendo alla formazione di una nuova generazione di intellettuali lombardi.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════ ILLUMINISTI ══════════════════════════════════ -->
+<div class="section" id="illuministi">
+  <div class="section-sub">Sezione 2</div>
+  <h2 class="section-title">Parini e gli Illuministi</h2>
+
+  <div class="subtabs">
+    <button class="subtab-btn active" onclick="showSubtab('ill-fr', this)">Illuminismo francese</button>
+    <button class="subtab-btn" onclick="showSubtab('ill-lomb', this)">Illuminismo lombardo</button>
+    <button class="subtab-btn" onclick="showSubtab('ill-crit', this)">Critica della nobiltà</button>
+  </div>
+
+  <!-- Sottosezione 1 -->
+  <div class="subtab-content active" id="ill-fr">
+    <div class="badge">Sottosezione 2.1</div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:14px;">Parini e l'Illuminismo francese</h3>
+    <div class="prose">
+      <p>L'Illuminismo francese irrompe nella cultura italiana nella seconda metà del Settecento attraverso l'<em>Encyclopédie</em> di Diderot e d'Alembert, Voltaire, Rousseau e Montesquieu. Parini ne conosce le idee fondamentali: <strong>ragione</strong>, <strong>progresso</strong>, <strong>critica delle istituzioni</strong> e fede nell'educazione come motore di miglioramento civile.</p>
+      <p>Tuttavia, il rapporto di Parini con i Lumi francesi è <strong>selettivo e critico</strong>. Egli condivide la fiducia nella ragione e la vocazione riformatrice, ma diffida del materialismo ateo di alcuni philosophes e del loro ottimismo illimitato. In particolare, rifiuta il modello rousseauiano del «buon selvaggio»: per Parini la civiltà non è corruzione, ma può essere riscattata attraverso la virtù e l'impegno morale.</p>
+      <p>La lezione francese più importante che Parini assimila è l'idea che la <strong>letteratura abbia una funzione sociale</strong>: lo scrittore non è un cortigiano che celebra i potenti, ma un intellettuale indipendente che educa e critica. Questa convinzione è alla base di tutta la sua produzione poetica.</p>
+    </div>
+    <blockquote>
+      «La ragione e il gusto si debbono unire nella poesia: senza gusto si scade nel pedantismo, senza ragione si cade nel vuoto ornamento.»
+      <cite>— Parini, dalle lezioni di Belle Lettere</cite>
+    </blockquote>
+    <div class="key-box">
+      <div class="key-box-title">⊛ Concetti chiave</div>
+      <ul>
+        <li>Conoscenza dell'<em>Encyclopédie</em> e dei philosophes</li>
+        <li>Accettazione della ragione e della critica sociale</li>
+        <li>Rifiuto del materialismo e dell'ateismo</li>
+        <li>Distanza da Rousseau: la civiltà può essere redenta</li>
+        <li>Idea della letteratura come strumento di educazione civile</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Sottosezione 2 -->
+  <div class="subtab-content" id="ill-lomb">
+    <div class="badge">Sottosezione 2.2</div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:14px;">Parini e l'Illuminismo lombardo</h3>
+    <div class="prose">
+      <p>Milano è nel Settecento un laboratorio intellettuale eccezionale. Attorno ai fratelli <strong>Pietro e Alessandro Verri</strong>, e poi a <strong>Cesare Beccaria</strong> (autore di <em>Dei delitti e delle pene</em>, 1764), si forma il gruppo dell'<strong>Accademia dei Pugni</strong>, che dal 1764 pubblica il periodico <em>«Il Caffè»</em>.</p>
+      <p>Parini collabora saltuariamente con il «Caffè» e condivide con questi intellettuali lombardi l'impegno per le <strong>riforme concrete</strong>: abolizione della tortura, riforma fiscale, istruzione pubblica, lotta ai privilegi feudali. L'illuminismo lombardo è pragmatico, concreto, orientato all'utilità pubblica più che alla speculazione astratta.</p>
+      <p>A differenza dei Verri e di Beccaria, però, Parini rimane fondamentalmente un <strong>letterato e poeta</strong>: il suo strumento di riforma non è il saggio in prosa, ma la poesia. Crede che la bellezza formale non sia incompatibile con l'utilità morale, anzi: solo attraverso l'arte si può toccare davvero il cuore e la mente dei lettori.</p>
+      <p>La frequentazione dell'<strong>Accademia dei Trasformati</strong> — più conservatrice sul piano letterario — lo mette invece in contatto con una tradizione classicista italiana che egli non abbandona mai del tutto, cercando una <strong>sintesi originale</strong> tra antico e moderno, tra classicismo e impegno illuminista.</p>
+    </div>
+    <div class="key-box">
+      <div class="key-box-title">⊛ Concetti chiave</div>
+      <ul>
+        <li>Milano laboratorio intellettuale: Verri, Beccaria, «Il Caffè»</li>
+        <li>Illuminismo lombardo: pragmatico, riformatore, utilitarista</li>
+        <li>Parini collabora col «Caffè» ma resta poeta, non saggista</li>
+        <li>Accademia dei Trasformati: radici classiciste</li>
+        <li>Sintesi originale tra classicismo e impegno civile</li>
+      </ul>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h4>«Il Caffè»</h4>
+        <p>Periodico milanese (1764–1766). Modello: lo <em>Spectator</em> inglese. Veicolo di idee illuministe in Italia.</p>
+      </div>
+      <div class="card">
+        <h4>Cesare Beccaria</h4>
+        <p><em>Dei delitti e delle pene</em> (1764): capolavoro del riformismo illuminista, contro tortura e pena di morte.</p>
+      </div>
+      <div class="card">
+        <h4>Acc. dei Trasformati</h4>
+        <p>Accademia milanese di orientamento classicista. Parini vi aderisce dal 1753; vi legge le prime odi.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sottosezione 3 -->
+  <div class="subtab-content" id="ill-crit">
+    <div class="badge">Sottosezione 2.3</div>
+    <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:14px;">Parini e la critica della nobiltà</h3>
+    <div class="prose">
+      <p>La <strong>critica alla nobiltà</strong> è il cuore pulsante dell'opera di Parini. Non si tratta di una critica rivoluzionaria e radicale — Parini non vuole eliminare le classi sociali —, ma di una critica <strong>morale e riformatrice</strong>: l'aristocrazia ha tradito la propria missione originaria.</p>
+      <p>Nella visione di Parini, la nobiltà aveva in origine una funzione <strong>guerriera e virtuosa</strong>: i nobili erano i difensori della comunità, e il loro privilegio era giustificato dal sacrificio. Ma la nobiltà settecentesca è diventata una classe <strong>oziosa, frivola e corrotta</strong>, che vive di rendita e si dedica a passatempi futili: la toilette mattutina, le visite di cortesia, i cicisbei, i banchetti, gli spettacoli.</p>
+      <p>La critica di Parini assume nel <em>Giorno</em> la forma dell'<strong>ironia e della satira</strong>: il poeta si maschera da precettore del giovane nobile e gli insegna, con tono apparentemente ammirato, i riti di una giornata vuota. Il lettore coglie immediatamente lo scarto tra il tono elevato del testo e la miseria morale dei contenuti: è questo il meccanismo dell'<strong>ironia pariniana</strong>.</p>
+      <p>Parini non dimentica però il <strong>contrasto con i poveri</strong>: nel <em>Giorno</em> ci sono immagini potenti dei lavoratori, dei contadini, degli artigiani che con la loro fatica sostengono la vita oziosa del nobile. Questo contrasto è il fondamento etico della satira pariniana.</p>
+    </div>
+    <blockquote>
+      «Sorgi e t'infiamma il giorno; / non tardar, la nobiltà ti chiama / al rito antico del tuo lungo sonno.»
+      <cite>— Parini, Il Mattino (rielaborazione)</cite>
+    </blockquote>
+    <div class="key-box">
+      <div class="key-box-title">⊛ Concetti chiave</div>
+      <ul>
+        <li>Critica morale, non rivoluzionaria: riformare, non abbattere</li>
+        <li>La nobiltà ha tradito la propria missione originaria (virtù e sacrificio)</li>
+        <li>Aristocrazia settecentesca: oziosa, frivola, corrotta</li>
+        <li>Strumento della critica: ironia e satira nel <em>Giorno</em></li>
+        <li>Contrasto nobiltà/classi lavoratrici come fondamento etico</li>
+        <li>Il precettore-poeta: voce ironica e distante</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════ ODI ══════════════════════════════════ -->
+<div class="section" id="odi">
+  <div class="section-sub">Sezione 3</div>
+  <h2 class="section-title">Le Odi e l'Utilità Sociale della Letteratura</h2>
+
+  <div class="prose">
+    <p>Le <em>Odi</em> di Parini sono il complemento lirico del <em>Giorno</em>: mentre il poema usa la satira epica, le odi affrontano direttamente temi civili, morali e sociali con un registro più vario, che va dall'indignazione polemica all'elogio della virtù, dalla malinconia alla celebrazione dell'amore coniugale.</p>
+    <p>Parini compone odi nell'arco di quasi quarant'anni (dal 1752 alla morte). Le più significative appartengono alla <strong>maturità</strong> (anni Sessanta-Settanta) e si caratterizzano per l'impegno civile e la riflessione sul ruolo del poeta nella società.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>La Salubrità dell'Aria (1759)</h4>
+      <p>Denuncia le condizioni igieniche di Milano e l'irresponsabilità dei nobili nei confronti della salute pubblica. Prima ode civile di Parini.</p>
+    </div>
+    <div class="card">
+      <h4>La Caduta (1785)</h4>
+      <p>Celebra la vaccinazione antivaiolosa: la scienza illuminista al servizio dell'umanità. Emblema del rapporto tra progresso e letteratura.</p>
+    </div>
+    <div class="card">
+      <h4>La Musica (1769)</h4>
+      <p>Elogio della musica come arte che eleva l'animo: il bello come mezzo per raggiungere il vero e il bene.</p>
+    </div>
+    <div class="card">
+      <h4>La Vergine cuccia (1756)</h4>
+      <p>Satira feroce: il cagnolino di una dama nobile muore, e tutta la società si mobilita, mentre i poveri soffrono nell'indifferenza generale.</p>
+    </div>
+    <div class="card">
+      <h4>La Recita de' versi (1773)</h4>
+      <p>Critica il pubblico mondano che frequenta i salotti letterari per apparire colto, non per amare davvero la poesia.</p>
+    </div>
+    <div class="card">
+      <h4>Il Bisogno (1787)</h4>
+      <p>Ode sulla povertà: il bisogno materiale è il padre delle arti e della civiltà, ma anche sorgente di ingiustizia.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:16px;">La letteratura come strumento di utilità sociale</h3>
+  <div class="prose">
+    <p>Parini è uno dei primi intellettuali italiani a teorizzare esplicitamente la <strong>funzione sociale della letteratura</strong>. Il poeta non è un artigiano del bello fine a sé stesso: è un <strong>educatore</strong> e un <strong>testimone</strong> del suo tempo. La poesia deve essere bella, certo, ma deve anche essere <strong>utile</strong>: deve formare il gusto e la moralità dei lettori, criticare i vizi, celebrare le virtù.</p>
+    <p>Questa concezione si inserisce nel dibattito illuminista sull'<strong>utilità delle arti</strong>. Nelle lezioni alle Scuole Palatine, Parini sostiene che la letteratura ha un duplice compito: <strong>dilettare</strong> (dare piacere estetico) e <strong>giovare</strong> (migliorare moralmente). I due obiettivi non si escludono, ma si potenziano a vicenda: solo attraverso la bellezza formale il messaggio morale arriva davvero al cuore del lettore.</p>
+    <p>Il modello antico di riferimento è il motto oraziano <strong><em>aut prodesse aut delectare</em></strong> (o giovare o dilettare), che Parini interpreta in chiave moderna come <em>et prodesse et delectare</em> (insieme giovare e dilettare). La bellezza e l'utilità non sono in opposizione: sono complementari.</p>
+  </div>
+
+  <div class="key-box">
+    <div class="key-box-title">⊛ Concetti chiave — Le Odi</div>
+    <ul>
+      <li>Produzione trentennale: odi giovanili e mature</li>
+      <li>Temi: igiene pubblica, progresso scientifico, critica ai vizi nobiliari, amore coniugale</li>
+      <li>Letteratura come strumento educativo e morale</li>
+      <li>Modello oraziano: <em>aut prodesse aut delectare</em> → <em>et prodesse et delectare</em></li>
+      <li>Il poeta come intellettuale engagé e testimone civile</li>
+      <li>Stile: classicismo formale + contenuti moderni e illuministi</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ IL GIORNO ═══════════════════════════════ -->
+<div class="section" id="giorno">
+  <div class="section-sub">Sezione 4</div>
+  <h2 class="section-title">Il Giorno</h2>
+
+  <div class="prose">
+    <p><em>Il Giorno</em> è il capolavoro di Parini: un <strong>poema didascalico-satirico</strong> in endecasillabi sciolti, rimasto incompiuto alla morte dell'autore. Pubblicato in due parti durante la vita di Parini (<em>Il Mattino</em> nel 1763 e <em>Il Mezzogiorno</em> nel 1765), il poema comprende anche le parti incompiute del <em>Vespro</em> e della <em>Notte</em>, pubblicate postume.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TRAMA -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:12px; color: var(--accent);">① Trama</h3>
+  <div class="prose">
+    <p>La voce narrante è un fantomatico <strong>precettore</strong> — un intellettuale borghese — che si rivolge a un <strong>giovin signore</strong>, un nobile milanese privo di virtù e di occupazioni utili. Il precettore, con tono formalmente ossequioso e ammirato, gli impartisce le istruzioni per trascorrere una <strong>giornata perfetta secondo i costumi dell'aristocrazia</strong>.</p>
+  </div>
+
+  <div class="parti-grid">
+    <div class="parte-card">
+      <h5>Il Mattino</h5>
+      <p>Il risveglio tardivo, la toilette elaborata, la colazione, la visita della dama di cui il nobile è cicisbeo.</p>
+    </div>
+    <div class="parte-card">
+      <h5>Il Mezzogiorno</h5>
+      <p>Il pranzo sontuoso, le conversazioni vuote, il pomeriggio nell'ozio e nei giochi di società.</p>
+    </div>
+    <div class="parte-card">
+      <h5>Il Vespro</h5>
+      <p>La passeggiata in carrozza, le visite, gli incontri mondani (incompiuto).</p>
+    </div>
+    <div class="parte-card">
+      <h5>La Notte</h5>
+      <p>Il teatro, il ridotto, il gioco d'azzardo, il rientro all'alba (incompiuto).</p>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:16px;">
+    <p>Il meccanismo narrativo è basato sull'<strong>ironia</strong>: il precettore sembra lodare il nobile, ma in realtà lo <strong>deride</strong>. Il lettore del tempo capisce immediatamente il rovesciamento: ogni «virtù» celebrata è in realtà un vizio, ogni «precetto» è una condanna mascherata da elogio.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- TEMI -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:12px; color: var(--accent);">② Temi principali</h3>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>L'ozio aristocratico</h4>
+      <p>La nobiltà si è ridotta a un'esistenza vuota: dormire, mangiare, galleggiare nella superficialità mondana. Nessuna utilità sociale.</p>
+    </div>
+    <div class="card">
+      <h4>Ingiustizia sociale</h4>
+      <p>I lavoratori — i «vili meccanici» — sostengono con la loro fatica il lusso dei nobili. Il contrasto è esplicito e moralmente devastante.</p>
+    </div>
+    <div class="card">
+      <h4>Ironia e satira</h4>
+      <p>Lo strumento principale di Parini: lodare fingendo, insegnare condannando. L'ironia è il filtro che trasforma ogni frivolezza in atto d'accusa.</p>
+    </div>
+    <div class="card">
+      <h4>Il mito del passato</h4>
+      <p>La nobiltà originaria era virtuosa e guerriera. Parini evoca quel passato glorioso per rendere ancora più stridente la caduta presente.</p>
+    </div>
+    <div class="card">
+      <h4>La donna-oggetto</h4>
+      <p>Le dame nobiliari sono ritratte come creature frivole, dipendenti dall'apparenza e dai cicisbei. Ma Parini le vede anche come vittime di un sistema.</p>
+    </div>
+    <div class="card">
+      <h4>Il tempo come struttura</h4>
+      <p>La giornata è il telaio del poema: il tempo scandisce rituali vuoti. Il «giorno» del nobile è speculare e inverso al giorno produttivo dei poveri.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- VERGINE CUCCIA -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:12px; color: var(--accent);">② Un episodio emblematico: la «Vergine cuccia»</h3>
+  <div class="prose">
+    <p>Uno degli episodi più celebri e incisivi del <em>Giorno</em> è quello della <strong>«vergine cuccia»</strong>, inserito nel <em>Mezzogiorno</em>. Il termine «cuccia» indica una piccola cagna (femmina del cane), e «vergine» sta a sottolineare la sua condizione di animale intatto, prezioso, coccolato come una creatura sacra. L'episodio è un capolavoro di ironia pariniana.</p>
+    <p>La scena si svolge durante il sontuoso <strong>banchetto del giovin signore</strong>. Tra i commensali siede la dama amica di casa, che porta con sé la sua cagnolina prediletta, trattata con attenzioni e lussi che nessun essere umano povero potrebbe mai sperare. A tavola, uno dei servi — ignaro o distratto — osa avvicinarsi all'animale o infastidirlo in qualche modo. La reazione è immediata e spropositata: la dama <strong>si indigna, scoppia quasi in lacrime</strong>, l'intera tavolata si agita, il padrone di casa minaccia il servo di licenziamento. Il pranzo è rovinato.</p>
+    <p>Parini descrive tutto questo con <strong>tono solenne e commosso</strong>, come se si trattasse di un grave crimine o di una tragedia. Il narratore-precettore si affretta a condannare la «viltà» del servo e a consolare la dama. Ma il lettore, naturalmente, coglie immediatamente l'<strong>assurdità morale</strong> della situazione: la stessa nobiltà che ignora la povertà, la fame, la sofferenza dei lavoratori si mobilita con sdegno furibondo per una cagnolina disturbata.</p>
+    <p>L'episodio concentra in poche decine di versi tutta la critica pariniana alla nobiltà: <strong>inversione dei valori</strong> (l'animale vale più dell'uomo povero), <strong>ipocrisia sentimentale</strong> (lacrime per la cuccia, indifferenza per i «vili meccanici»), <strong>assenza totale di senso del reale</strong>. Non a caso Parini aveva già usato questo spunto nell'ode <em>La Vergine cuccia</em> (1756), segno che l'episodio era per lui emblematico del degrado morale dell'aristocrazia.</p>
+  </div>
+
+  <blockquote>
+    «Ma tu, candida cuccia, tu sarai / del mio signore il giocondo trastullo: / e tu vedrai passar le età tranquille / nell'ozio e nel piacer, mentre il mendico / langue infelice...»
+    <cite>— Parini, Il Mezzogiorno (rielaborazione)</cite>
+  </blockquote>
+
+  <div class="key-box">
+    <div class="key-box-title">⊛ La «Vergine cuccia» — Concetti chiave</div>
+    <ul>
+      <li>Episodio nel <em>Mezzogiorno</em>: la cagnolina della dama disturbata da un servo</li>
+      <li>Reazione spropositata della nobiltà: sdegno, lacrime, minaccia di licenziamento</li>
+      <li>Ironia pariniana: tono solenne per una situazione ridicola e moralmente rovesciata</li>
+      <li>Inversione dei valori: l'animale trattato meglio dei poveri lavoratori</li>
+      <li>Già motivo dell'ode <em>La Vergine cuccia</em> (1756): tema ricorrente in Parini</li>
+      <li>Emblema della critica all'aristocrazia: ipocrisia sentimentale e cecità sociale</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- LINGUAGGIO -->
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:12px; color: var(--accent);">③ Linguaggio e Stile</h3>
+  <div class="prose">
+    <p>Il linguaggio del <em>Giorno</em> è uno dei più raffinati e complessi del Settecento italiano. Parini adotta l'<strong>endecasillabo sciolto</strong> — senza rima — sul modello della tradizione classica (Virgilio, Orazio) ma anche del Milton della tradizione inglese. La scelta metrica è già un gesto politico: l'epica è il metro dei grandi argomenti, e Parini lo usa per materia frivola, generando un effetto comico e straniante.</p>
+    <p>Il <strong>lessico</strong> è volutamente <strong>elevato e aulico</strong>: Parini usa perifrasi e circumlocuzioni per descrivere oggetti banali. Il caffè diventa «l'American liquore», la cioccolata è descritta con la stessa solennità del nettare degli dei. Questa <strong>perifrasi elevante</strong> è un altro strumento dell'ironia: l'aulico che descrive il futile.</p>
+    <p>La <strong>sintassi</strong> è complessa, con inversioni latineggianti, iperbati, anastrofi: il modello è la prosa latina di Tacito e la poesia di Virgilio. Il risultato è una tensione continua tra la grandiosità della forma e la miseria dei contenuti — tensione che è il cuore dell'effetto satirico.</p>
+  </div>
+
+  <div class="key-box">
+    <div class="key-box-title">⊛ Linguaggio del Giorno</div>
+    <ul>
+      <li>Metro: endecasillabo sciolto (senza rima) — modello epico-classico</li>
+      <li>Lessico aulico e perifrastico: il banale descritto come il sublime</li>
+      <li>Perifrasi elevante: il caffè come «l'American liquore»</li>
+      <li>Sintassi latineggiante: iperbati, anastrofi, inversioni</li>
+      <li>Tono apparentemente celebrativo, in realtà ironico e satirico</li>
+      <li>Contrasto forma/contenuto come motore dell'ironia</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════ UTILE E BELLO ═══════════════════════════════ -->
+<div class="section" id="utile">
+  <div class="section-sub">Sezione 5</div>
+  <h2 class="section-title">L'Utile e il Bello</h2>
+
+  <div class="prose">
+    <p>Il nodo teorico più importante dell'estetica di Parini è il rapporto tra <strong>utilità</strong> e <strong>bellezza</strong>. Per molti illuministi, la letteratura doveva essere soprattutto utile: educare, riformare, trasmettere conoscenze. Per i tradizionalisti classicisti, doveva invece essere bella: rispettare le regole del bello ideale, imitare gli antichi, produrre piacere estetico. Parini cerca una terza via.</p>
+    <p>Nelle sue <strong>lezioni di Belle Lettere</strong> alle Scuole Palatine, Parini elabora una <strong>poetica della sintesi</strong>: il bello e l'utile non sono in opposizione. Un'opera letteraria è davvero grande quando riesce a essere <em>insieme</em> bella e utile — quando la forma artistica non è un ornamento esteriore, ma il <strong>veicolo indispensabile</strong> del messaggio morale e civile.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h4>Il Bello</h4>
+      <p>Perfezione formale, armonia dello stile, piacere estetico. Parini non rinuncia mai alla cura della forma: ogni verso del <em>Giorno</em> è cesellato con precisione.</p>
+    </div>
+    <div class="card">
+      <h4>L'Utile</h4>
+      <p>Funzione educativa e morale della letteratura. La poesia deve migliorare i lettori, criticare i vizi, indicare modelli di virtù.</p>
+    </div>
+    <div class="card">
+      <h4>La Sintesi</h4>
+      <p>Solo attraverso la bellezza il messaggio utile arriva davvero. Una poesia brutta non convince nessuno; una bella senza contenuto è vuota.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="prose">
+    <p>Questo principio si concretizza nel <em>Giorno</em> in modo esemplare: il poema è formalmente bellissimo — stile elevato, metrica impeccabile, lessico raffinato — ma il suo contenuto è una critica feroce alla nobiltà. La bellezza formale non attenua la critica: la <strong>potenzia</strong>. Il lettore colto apprezza la forma e, attraverso di essa, è costretto a confrontarsi con il messaggio morale.</p>
+    <p>Parini si oppone a due deviazioni opposte: il <strong>didatticismo secco</strong> (utile senza bello, che non convince né commuove) e l'<strong>estetismo vuoto</strong> (bello senza utile, che diverte ma non educa). Il poeta deve essere insieme artista e intellettuale impegnato.</p>
+    <p>Questa posizione anticipa in qualche modo il dibattito romantico sull'<strong>autonomia dell'arte</strong>: Parini sostiene che l'arte ha le sue leggi (il bello), ma non può essere avulsa dal mondo (l'utile). È una posizione di equilibrio che rimarrà rara nella storia della letteratura italiana.</p>
+  </div>
+
+  <blockquote>
+    «Il fine della poesia è il diletto unito all'utilità: l'una senza l'altra non basta a fare il grande poeta.»
+    <cite>— Parini, Lezioni di Belle Lettere</cite>
+  </blockquote>
+
+  <div class="key-box">
+    <div class="key-box-title">⊛ Concetti chiave — L'Utile e il Bello</div>
+    <ul>
+      <li>Dibattito illuminista: utilità vs. bellezza dell'arte</li>
+      <li>Parini: sintesi di bello e utile — non opposizione</li>
+      <li>Modello oraziano: <em>prodesse et delectare</em></li>
+      <li>La forma bella è il veicolo del contenuto morale</li>
+      <li>Contro il didatticismo secco e l'estetismo vuoto</li>
+      <li>Il <em>Giorno</em> come realizzazione pratica della sintesi</li>
+      <li>Anticipazione del dibattito romantico sull'autonomia dell'arte</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ════════════════════════════════ QUIZ ════════════════════════════════════ -->
+<div class="section" id="quiz">
+  <div class="section-sub">Verifica</div>
+  <h2 class="section-title">Quiz — 30 Domande su Parini</h2>
+  <p style="color:var(--muted); font-size:14px; margin-bottom:28px;">Sufficienza: 15/30. Usa i tasti per navigare tra le domande.</p>
+
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="quiz-header">
+      <span class="quiz-progress-text" id="qProgressText">Domanda 1 di 30</span>
+      <span class="quiz-score-live" id="qScoreLive">✓ 0 &nbsp;✗ 0</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="qProgressBar" style="width:3.3%"></div>
+    </div>
+
+    <div class="question-card" id="questionCard">
+      <div class="question-num" id="qNum">Domanda 1</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options-list" id="qOptions"></div>
+      <div class="feedback-box" id="qFeedback"></div>
+    </div>
+
+    <div class="quiz-nav">
+      <button class="q-btn q-btn-secondary" id="btnPrev" onclick="quizNav(-1)" disabled>← Indietro</button>
+      <button class="q-btn q-btn-accent" id="btnSolution" onclick="showSolution()">Soluzione</button>
+      <button class="q-btn q-btn-primary" id="btnNext" onclick="quizNav(1)">Avanti →</button>
+    </div>
+  </div>
+
+  <div id="quizResult" style="display:none;">
+    <div class="result-card">
+      <div class="result-big" id="rScore"></div>
+      <div class="result-label">su 30 domande</div>
+      <div class="result-stars" id="rStars"></div>
+      <div class="result-msg" id="rMsg"></div>
+      <div class="result-sub" id="rSub"></div>
+      <button class="q-btn-restart" onclick="restartQuiz()">🔄 Ricomincia il quiz</button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ─────────────────── NAVIGATION ───────────────────
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  event.target.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function showSubtab(id, btn) {
+  const parent = btn.closest('.section');
+  parent.querySelectorAll('.subtab-content').forEach(c => c.classList.remove('active'));
+  parent.querySelectorAll('.subtab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─────────────────── QUIZ DATA ───────────────────
+const questions = [
+  {
+    q: "In quale anno nasce Giuseppe Parini?",
+    opts: ["1729","1754","1763","1799"],
+    ans: 0,
+    exp: "Parini nasce il 23 maggio 1729 a Bosisio, in Brianza."
+  },
+  {
+    q: "In quale città si trasferisce da giovane Parini per studiare?",
+    opts: ["Torino","Roma","Milano","Venezia"],
+    ans: 2,
+    exp: "Grazie a una zia benestante, Parini si trasferisce a Milano dove riceve la sua formazione."
+  },
+  {
+    q: "Per quale motivo Parini si fa ordinare sacerdote nel 1754?",
+    opts: ["Per profonda vocazione religiosa","Per ragioni economiche","Per sfuggire alla leva militare","Per volontà della famiglia"],
+    ans: 1,
+    exp: "Parini si ordina sacerdote non per vera vocazione, ma per necessità economiche: il sacerdozio gli garantisce una rendita."
+  },
+  {
+    q: "Quale famiglia nobile ospita Parini come precettore?",
+    opts: ["I Visconti","I Borromeo","I Serbelloni","I Trivulzio"],
+    ans: 2,
+    exp: "Parini lavora come precettore presso la famiglia Serbelloni, esperienza fondamentale per osservare l'aristocrazia lombarda."
+  },
+  {
+    q: "Quale periodico illuminista milanese collabora con Parini?",
+    opts: ["Il Corriere della Sera","Il Caffè","La Gazzetta","L'Encyclopédie"],
+    ans: 1,
+    exp: "Il «Caffè» (1764–1766) è il periodico dei fratelli Verri. Parini vi collabora saltuariamente."
+  },
+  {
+    q: "Qual è l'opera principale di Parini?",
+    opts: ["I Promessi Sposi","Le Odi","Il Giorno","La Divina Commedia"],
+    ans: 2,
+    exp: "Il Giorno è il capolavoro di Parini, un poema didascalico-satirico rimasto incompiuto."
+  },
+  {
+    q: "In quale anno viene pubblicato 'Il Mattino', prima parte del Giorno?",
+    opts: ["1754","1763","1769","1796"],
+    ans: 1,
+    exp: "Il Mattino viene pubblicato nel 1763, seguito dal Mezzogiorno nel 1765."
+  },
+  {
+    q: "Quale metro utilizza Parini nel Giorno?",
+    opts: ["Sonetto","Terzina dantesca","Endecasillabo sciolto","Ottava rima"],
+    ans: 2,
+    exp: "Parini usa l'endecasillabo sciolto (senza rima), mutuato dalla tradizione epica classica."
+  },
+  {
+    q: "Chi è il protagonista del Giorno?",
+    opts: ["Un contadino povero","Un sacerdote illuminista","Un giovin signore aristocratico","Un mercante borghese"],
+    ans: 2,
+    exp: "Il protagonista è il 'giovin signore', un nobile milanese ozioso e frivolo."
+  },
+  {
+    q: "Che ruolo assume il narratore nel Giorno?",
+    opts: ["Un rivoluzionario giacobino","Un precettore del giovin signore","Un amico d'infanzia","Un servo fedele"],
+    ans: 1,
+    exp: "Il narratore è un precettore che, con tono apparentemente ammirato, impartisce al nobile istruzioni per trascorrere la giornata."
+  },
+  {
+    q: "Qual è il principale strumento retorico del Giorno?",
+    opts: ["L'anafora","L'ironia e la satira","L'apostrofe","L'allegoria"],
+    ans: 1,
+    exp: "L'ironia è il meccanismo centrale: il precettore loda fingendo, condannando con il tono dell'elogio."
+  },
+  {
+    q: "Che cosa sono le 'perifrasi elevanti' nel Giorno?",
+    opts: ["Insulti mascherati da complimenti","Descrizioni umili di oggetti nobili","Descrizioni solenni e aulice di oggetti banali","Figure retoriche prese dal latino"],
+    ans: 2,
+    exp: "Parini usa un lessico aulico per descrivere oggetti ordinari: ad es. il caffè è 'l'American liquore'."
+  },
+  {
+    q: "Quale delle seguenti è la sede dove Parini insegna Belle Lettere dal 1769?",
+    opts: ["Università di Pavia","Accademia dei Pugni","Scuole Palatine di Milano","Collegio Borromeo"],
+    ans: 2,
+    exp: "Nel 1769 Parini ottiene la cattedra di Belle Lettere alle Scuole Palatine di Milano."
+  },
+  {
+    q: "A quale accademia letteraria milanese aderisce Parini dal 1753?",
+    opts: ["Accademia della Crusca","Accademia dei Pugni","Accademia dei Trasformati","Accademia di Brera"],
+    ans: 2,
+    exp: "Parini aderisce all'Accademia dei Trasformati, di orientamento classicista."
+  },
+  {
+    q: "Chi sono i principali esponenti dell'Illuminismo lombardo?",
+    opts: ["Vico, Gravina, Muratori","Verri, Beccaria, Parini","Voltaire, Rousseau, Montesquieu","Manzoni, Foscolo, Leopardi"],
+    ans: 1,
+    exp: "I fratelli Verri, Beccaria e Parini sono i protagonisti dell'Illuminismo lombardo."
+  },
+  {
+    q: "In che cosa consiste la critica pariniana alla nobiltà?",
+    opts: ["È una critica rivoluzionaria che vuole abolire le classi","È una critica morale: i nobili hanno tradito la propria missione originaria","È una difesa della nobiltà contro la borghesia","È un attacco alla religione cattolica"],
+    ans: 1,
+    exp: "Parini critica moralmente la nobiltà: essa ha perso la virtù originaria (guerriera e sacrificale) e si è ridotta all'ozio."
+  },
+  {
+    q: "Qual è il motto oraziano che Parini reinterpreta in chiave moderna?",
+    opts: ["Carpe diem","Aut prodesse aut delectare","In medias res","Nulla dies sine linea"],
+    ans: 1,
+    exp: "Parini riprende il motto di Orazio 'aut prodesse aut delectare' trasformandolo in 'et prodesse et delectare': bello e utile insieme."
+  },
+  {
+    q: "Quale ode di Parini denuncia le condizioni igieniche di Milano?",
+    opts: ["La Caduta","La Musica","La Salubrità dell'Aria","La Vergine cuccia"],
+    ans: 2,
+    exp: "La Salubrità dell'Aria (1759) è la prima grande ode civile di Parini, che denuncia le cattive condizioni igieniche della città."
+  },
+  {
+    q: "L'ode 'La Vergine cuccia' critica principalmente:",
+    opts: ["La crudeltà verso gli animali","L'indifferenza della nobiltà verso le sofferenze dei poveri","La vanità delle donne aristocratiche","Il lusso eccessivo dei banchetti"],
+    ans: 1,
+    exp: "Il cagnolino della dama muore e tutta la società si mobilita, mentre i poveri soffrono nell'indifferenza: è la critica alle priorità morali dell'aristocrazia."
+  },
+  {
+    q: "Quale evento storico vive Parini negli ultimi anni della sua vita?",
+    opts: ["La Rivoluzione americana","La Riforma protestante","Il Triennio Giacobino e l'arrivo di Napoleone","L'Unità d'Italia"],
+    ans: 2,
+    exp: "Durante il Triennio Giacobino (1796–1799), con l'arrivo di Napoleone, Parini collabora con il governo provvisorio della Repubblica Cisalpina."
+  },
+  {
+    q: "Quale parte del Giorno descrive il risveglio tardivo e la toilette del nobile?",
+    opts: ["Il Vespro","Il Mattino","Il Mezzogiorno","La Notte"],
+    ans: 1,
+    exp: "Il Mattino (1763) descrive il risveglio tardivo, la toilette elaborata e la visita alla dama."
+  },
+  {
+    q: "Cosa sono le parti 'Il Vespro' e 'La Notte' del Giorno?",
+    opts: ["Le parti pubblicate per prime","Parti pubblicate da Parini stesso nel 1780","Parti incompiute, pubblicate postume","Parti scritte da un altro autore"],
+    ans: 2,
+    exp: "Il Vespro e la Notte rimangono incompiuti alla morte di Parini (1799) e vengono pubblicati postumi."
+  },
+  {
+    q: "Cosa intende Parini con 'utilità sociale della letteratura'?",
+    opts: ["La letteratura deve essere commercialmente redditizia","La letteratura deve vendere molte copie","La letteratura deve educare moralmente e criticamente il lettore","La letteratura deve difendere lo Stato"],
+    ans: 2,
+    exp: "Per Parini la letteratura ha una funzione educativa e morale: il poeta è un educatore e un testimone civile."
+  },
+  {
+    q: "Quale filosofo illuminista francese Parini rifiuta più nettamente?",
+    opts: ["Voltaire","Montesquieu","Diderot","Rousseau (nel concetto di buon selvaggio)"],
+    ans: 3,
+    exp: "Parini rifiuta il rousseauiano 'buon selvaggio': per lui la civiltà non è corruzione, ma può essere riscattata dalla virtù."
+  },
+  {
+    q: "Come definiresti il rapporto di Parini con l'Illuminismo francese?",
+    opts: ["Di totale adesione","Di totale rifiuto","Selettivo e critico: condivide la ragione, rifiuta il materialismo","Di indifferenza totale"],
+    ans: 2,
+    exp: "Parini accetta la fiducia nella ragione e la vocazione riformatrice, ma rifiuta il materialismo ateo di alcuni philosophes."
+  },
+  {
+    q: "Qual è il significato del contrasto nobiltà/lavoratori nel Giorno?",
+    opts: ["Un elogio alla divisione del lavoro","Un invito alla rivoluzione sociale","Il fondamento etico della satira: i ricchi vivono sulla fatica dei poveri","Una descrizione neutrale della società settecentesca"],
+    ans: 2,
+    exp: "Il contrasto tra i nobili oziosi e i 'vili meccanici' che li sostengono è il cuore etico della critica pariniana."
+  },
+  {
+    q: "In quale anno muore Parini?",
+    opts: ["1769","1785","1799","1815"],
+    ans: 2,
+    exp: "Parini muore il 15 agosto 1799 a Milano, lasciando il Giorno incompiuto."
+  },
+  {
+    q: "Qual è la posizione di Parini rispetto al dibattito 'bello vs. utile'?",
+    opts: ["Il bello è superiore all'utile","L'utile è superiore al bello","Bello e utile sono complementari e inseparabili","Bello e utile sono in opposizione irreconciliabile"],
+    ans: 2,
+    exp: "Parini elabora una poetica della sintesi: la forma bella è il veicolo indispensabile del messaggio morale. Non si oppongono."
+  },
+  {
+    q: "Qual è l'opera di Cesare Beccaria che segna l'Illuminismo lombardo?",
+    opts: ["I Promessi Sposi","Dei delitti e delle pene","Il Caffè","Il Giorno"],
+    ans: 1,
+    exp: "Dei delitti e delle pene (1764) di Beccaria è il capolavoro del riformismo illuminista lombardo, contro tortura e pena di morte."
+  },
+  {
+    q: "Quale aggettivo descrive meglio lo stile sintattico del Giorno?",
+    opts: ["Colloquiale e semplice","Latineggiante e complesso, con iperbati e anastrofi","Medievale e arcaico","Francesizzante e moderno"],
+    ans: 1,
+    exp: "La sintassi del Giorno è latineggiante e complessa: inversioni, iperbati, anastrofi, sul modello di Virgilio e Tacito."
+  }
+];
+
+// ─────────────────── QUIZ STATE ───────────────────
+let current = 0;
+let answers = new Array(questions.length).fill(null); // null = non risposto
+let revealed = new Array(questions.length).fill(false);
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('qNum').textContent = `Domanda ${current+1}`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('qProgressText').textContent = `Domanda ${current+1} di ${questions.length}`;
+  document.getElementById('qProgressBar').style.width = `${((current+1)/questions.length)*100}%`;
+
+  // Score live
+  let correct = answers.filter((a,i) => a !== null && a === questions[i].ans).length;
+  let wrong = answers.filter((a,i) => a !== null && a !== questions[i].ans).length;
+  document.getElementById('qScoreLive').innerHTML = `✓ ${correct} &nbsp;✗ ${wrong}`;
+
+  // Options
+  const container = document.getElementById('qOptions');
+  container.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${letters[i]}</span> ${opt}`;
+    btn.onclick = () => selectAnswer(i);
+    if (answers[current] !== null || revealed[current]) {
+      btn.disabled = true;
+      if (i === q.ans) btn.classList.add('correct');
+      else if (i === answers[current] && answers[current] !== q.ans) btn.classList.add('wrong');
+    } else if (i === answers[current]) {
+      btn.classList.add('selected');
+    }
+    container.appendChild(btn);
+  });
+
+  // Feedback
+  const fb = document.getElementById('qFeedback');
+  if (revealed[current] || answers[current] !== null) {
+    fb.classList.add('show');
+    if (answers[current] === q.ans || (revealed[current] && answers[current] === null)) {
+      fb.className = 'feedback-box show correct';
+      fb.innerHTML = `<strong>✓ ${answers[current] === q.ans ? 'Corretto!' : 'Soluzione:'}</strong> ${q.exp}`;
+    } else {
+      fb.className = 'feedback-box show wrong';
+      fb.innerHTML = `<strong>✗ ${revealed[current] ? 'Soluzione:' : 'Risposta errata.'}</strong> ${q.exp}`;
+    }
+  } else {
+    fb.className = 'feedback-box';
+    fb.innerHTML = '';
+  }
+
+  document.getElementById('btnPrev').disabled = (current === 0);
+  document.getElementById('btnNext').textContent = (current === questions.length-1) ? 'Risultato →' : 'Avanti →';
+}
+
+function selectAnswer(i) {
+  if (answers[current] !== null || revealed[current]) return;
+  answers[current] = i;
+  renderQuestion();
+}
+
+function showSolution() {
+  revealed[current] = true;
+  if (answers[current] === null) answers[current] = -1; // segnala "rivelato senza risposta"
+  renderQuestion();
+}
+
+function quizNav(dir) {
+  if (dir === 1 && current === questions.length-1) {
+    showResult(); return;
+  }
+  current = Math.max(0, Math.min(questions.length-1, current + dir));
+  renderQuestion();
+}
+
+function showResult() {
+  const correct = answers.filter((a,i) => a !== null && a === questions[i].ans).length;
+  document.getElementById('quizWrap').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  document.getElementById('rScore').textContent = correct;
+  const pct = correct / questions.length;
+  let stars, msg, sub;
+  if (correct >= 27) { stars='⭐⭐⭐'; msg='Eccellente!'; sub='Conosci Parini come un critico letterario. Ottimo lavoro!'; }
+  else if (correct >= 24) { stars='⭐⭐⭐'; msg='Molto bene!'; sub='Preparazione solida su tutti gli argomenti.'; }
+  else if (correct >= 20) { stars='⭐⭐'; msg='Bene!'; sub='Buona conoscenza generale, qualche lacuna da ripassare.'; }
+  else if (correct >= 15) { stars='⭐⭐'; msg='Sufficiente'; sub='Hai raggiunto la soglia di sufficienza (15/30). Ripassa le sezioni critiche.'; }
+  else if (correct >= 10) { stars='⭐'; msg='Quasi sufficiente'; sub='Manca poco alla sufficienza. Rileggi le sezioni Vita e Il Giorno.'; }
+  else { stars='⭐'; msg='Insufficiente'; sub='Riprendi lo studio dall\'inizio. Ce la puoi fare!'; }
+  document.getElementById('rStars').textContent = stars;
+  document.getElementById('rMsg').textContent = msg;
+  document.getElementById('rSub').textContent = sub;
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  revealed = new Array(questions.length).fill(false);
+  document.getElementById('quizWrap').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuestion();
+}
+
+// Init quiz on first show
+document.querySelector('nav button:last-child').addEventListener('click', () => {
+  if (answers.every(a => a === null)) renderQuestion();
+});
+
+// Also init when quiz section loads
+renderQuestion();
+</script>
+</body>
+</html>
